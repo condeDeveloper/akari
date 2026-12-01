@@ -1,0 +1,15 @@
+{
+  "name": "akari",
+  "version": "1.0.0",
+  "description": "Akari jogavel e todas as mascaras de pretas varridas ate 4x4: sem numeros a solucao e um emparelhamento maximal, toda mascara tem solucao, e a solucao unica acontece exatamente quando as brancas nao se encostam",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test testes/*.test.js",
+    "medir": "node ferramentas/medidor.js"
+  }
+}
