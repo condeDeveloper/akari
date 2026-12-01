@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akari</title>
+<meta name="description" content="Akari jogavel e todas as mascaras de pretas varridas ate 4x4: toda mascara tem solucao, a solucao unica sem numeros acontece exatamente quando as brancas nao se encostam, e o tabuleiro vazio nao e o que mais tem solucoes.">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header>
+  <h1>Akari</h1>
+  <p>Ponha lâmpadas nas casas brancas. Cada lâmpada ilumina a linha e a coluna até bater numa casa preta. Toda casa branca precisa ficar iluminada, nenhuma lâmpada pode iluminar outra, e cada número diz quantas lâmpadas encostam naquela preta pelos lados.</p>
+</header>
+
+<main>
+
+<section>
+  <h2>Jogue</h2>
+  <div class="painel">
+    <div class="linha" style="margin-bottom:16px">
+      <select id="tamanho" aria-label="tamanho">
+        <option value="6">6 × 6</option>
+        <option value="7" selected>7 × 7</option>
+        <option value="8">8 × 8</option>
+        <option value="10">10 × 10</option>
+      </select>
+      <button id="novo" type="button">Novo</button>
+      <button id="conferir" type="button">Conferir</button>
+      <button id="mostrar" type="button">Mostrar a solução</button>
+    </div>
+    <p class="fraco">Clique para pôr ou tirar uma lâmpada; botão direito marca uma casa que não leva lâmpada. Lâmpadas que se veem ficam vermelhas. Todo tabuleiro gerado aqui passou pelo resolvedor: tem solução, e só uma.</p>
+    <div id="tabuleiro"></div>
+    <p id="estado"></p>
+  </div>
+</section>
+
+<section>
+  <h2>O que a varredura respondeu</h2>
+  <h3>Sem números, Akari é contar emparelhamentos</h3>
+  <p>Cada casa branca está num trecho de linha (brancas seguidas na linha) e num trecho de coluna. Ligue os trechos de linha aos de coluna, uma aresta por casa. Uma lâmpada escolhe uma aresta; duas lâmpadas que se veem dividem um trecho, então as lâmpadas formam um <strong>emparelhamento</strong>. E toda casa iluminada quer dizer que toda aresta encosta numa escolhida: o emparelhamento é <strong>maximal</strong>. As iluminações de um tabuleiro sem números são exatamente os emparelhamentos maximais desse grafo.</p>
+  <p>Daí saem três coisas, todas conferidas nas 65.536 máscaras de pretas do 4×4: <strong>toda máscara tem iluminação</strong> (todo grafo tem emparelhamento maximal); o tabuleiro vazio <code>n×n</code> tem <strong>n!</strong> (o grafo é completo); e a iluminação é <strong>única exatamente quando nenhuma branca encosta em outra</strong>. Por isso as máscaras de solução única do 4×4 são 1.234, o número de conjuntos independentes da grade 4×4.</p>
+  <h3>O vazio não é o recordista</h3>
+  <p>O 4×4 vazio tem 24 iluminações; o recorde é <strong>48</strong>, com uma linha inteira preta (a segunda ou a terceira, ou uma coluna) separando uma faixa 1×4 de um bloco 2×4: 4 × 12.</p>
+  <h3>Numerar tudo quase sempre basta</h3>
+  <p>Numerando todas as pretas pelo que uma iluminação põe em volta delas, a solução fica única em 506.590 dos 551.500 pares (máscara, iluminação) do 4×4: 91,86%.</p>
+</section>
+
+<section>
+  <h2>Como rodar</h2>
+  <p>Precisa de Node 20 ou mais novo. Sem dependência nenhuma.</p>
+  <pre><code>npm test          # a suíte inteira
+npm run medir     # as tabelas rápidas
+node ferramentas/medidor.js identidade   # uma tabela só</code></pre>
+  <p>O código está em <a href="https://github.com/condeDeveloper/akari">github.com/condeDeveloper/akari</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <a href="https://condedeveloper.github.io/">condeDeveloper</a> · MIT
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
